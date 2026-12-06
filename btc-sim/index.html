@@ -57,7 +57,7 @@ h1,h2{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.08;text-w
 <header class="band top">
   <div class="wrap">
     <div class="warn" id="offline" hidden>⚠️ Binance'e şu an ulaşılamıyor. İnternet bağlantını kontrol et; sayfa her dakika tekrar deniyor.</div>
-    <div class="meta"><span>Kaynak videosu: Instagram, kai_maric1998 · "What if Bitcoin do this till 2030?"</span><span id="ver">v2.0.6</span></div>
+    <div class="meta"><span>Kaynak videosu: Instagram, kai_maric1998 · "What if Bitcoin do this till 2030?"</span><span id="ver">v2.1</span></div>
     <div class="assets" role="group" aria-label="Varlık"><button id="a-btc" aria-pressed="true">BTC</button><button id="a-sol" aria-pressed="false">SOL</button></div>
     <h1 id="title">Simülasyon ve gerçek BTC, gün gün</h1>
     <p class="sub" id="sub">Videodaki BTC simülasyonu ve ondan türetilen SOL simülasyonu, gerçek fiyatlarla yan yana. Gerçek veri her gün otomatik ekleniyor; kıyas 1 Mayıs 2028'e kadar sürüyor.</p>
@@ -84,19 +84,27 @@ h1,h2{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.08;text-w
 .tip{position:absolute;pointer-events:none;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:14px;box-shadow:0 6px 20px rgba(0,0,0,.12);display:none;min-width:170px;z-index:2}
 .tip b{display:block;margin-bottom:2px}
 .note{font-size:14px;color:var(--mute);margin-top:8px}
+.dh{font:600 17px "Red Hat Display",sans-serif;margin:22px 0 6px}.dh span{font:400 14px "Red Hat Text",sans-serif;color:var(--mute);margin-left:6px}
+.fig2{position:relative;height:190px}.fig2>svg{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
 </style>
 <section class="band chartsec">
   <div class="wrap">
     <div class="head">
       <h2>Fiyat yolu</h2>
       <div class="seg" role="group" aria-label="Zaman aralığı">
-        <button id="r-all" aria-pressed="true">Tümü</button>
-        <button id="r-cmp" aria-pressed="false">Kıyas dönemi</button>
-        <button id="r-60" aria-pressed="false">Son 60 gün</button>
+        <button data-r="7" aria-pressed="false">1 hafta</button>
+        <button data-r="14" aria-pressed="false">2 hafta</button>
+        <button data-r="28" aria-pressed="true">4 hafta</button>
+        <button data-r="61" aria-pressed="false">2 ay</button>
+        <button data-r="183" aria-pressed="false">6 ay</button>
+        <button data-r="365" aria-pressed="false">12 ay</button>
+        <button data-r="all" aria-pressed="false">Tümü</button>
       </div>
     </div>
     <div class="legend"><span><i style="background:var(--mag)"></i><span id="lg-real">Gerçek BTC</span></span><span><i style="background:var(--sim)"></i><span id="lg-sim">Simülasyon</span></span><span id="lg-band" hidden><i style="background:var(--sim);opacity:.3;height:10px"></i>Beta aralığı 1,1–1,5</span><span><i style="background:var(--up);opacity:.5"></i>Gerçek önde</span><span><i style="background:var(--dn);opacity:.5"></i>Gerçek geride</span></div>
     <div class="fig" id="fig"><svg id="svg" role="img" aria-label="Simülasyon ve gerçek BTC fiyat grafiği"></svg><div class="tip" id="tip"></div></div>
+    <h3 class="dh">Günlük sapma <span>gerçek fiyat simülasyondan yüzde kaç farklı</span></h3>
+    <div class="fig2" id="fig2"><svg id="dsvg" role="img" aria-label="Günlük sapma grafiği"></svg></div>
     <p class="note" id="dbnote"></p>
   </div>
 </section>
@@ -146,7 +154,7 @@ td.fut{color:var(--mute)}
       <li>SOL simülasyonu videoda yok, BTC simülasyonundan türetildi: son 1-2 yılın Binance günlük verisinde BTC %1 oynayınca SOL ortalama %1,1–1,4 oynuyor (beta). Ana çizgi beta 1,3; gölgeli alan 1,1–1,5 aralığı. Çıkış noktası 5 Aralık 2026 kapanışları: BTC 43.079$, SOL 56,63$. Formül: SOL = 56,63 × (BTC simülasyonu ÷ 43.079)<sup>1,3</sup>.</li>
       <li>Bu bir Instagram senaryo videosu, tahmin değil. Yatırım tavsiyesi değildir.</li>
     </ul>
-    <p class="num" style="margin:14px 0 0">v2.0.6 · Web app</p>
+    <p class="num" style="margin:14px 0 0">v2.1 · Web app</p>
   </div>
 </footer>
 
@@ -184,7 +192,7 @@ const ASSETS={
   sol:{name:'SOL',sim:SIM.map(b=>solOf(b,BETA)),lo:SIM.map(b=>solOf(b,BLO)),hi:SIM.map(b=>solOf(b,BHI)),dec:2,src:'BTC simülasyonundan, beta 1,3'}
 };
 const REALS={btc:new Array(N).fill(null),sol:new Array(N).fill(null)}, LAST={btc:-1,sol:-1}, FIRST={btc:-1,sol:-1};
-let asset=location.hash==='#sol'?'sol':'btc', view='all', showAll=false, updated='';
+let asset=location.hash==='#sol'?'sol':'btc', view='28', showAll=false, updated='';
 let LIVE=-1, busy=false;
 const A=()=>ASSETS[asset], R=()=>REALS[asset], lastI=()=>LAST[asset];
 const simv=i=>{const r=R()[i]; return (i<CMP&&r!=null)?r:A().sim[i];};
@@ -248,10 +256,10 @@ function tables(){
 
 const svg=$('svg'), tip=$('tip'); let G=null;
 function range(){
-  const L=lastI()>=0?lastI():CMP;
-  if(view==='cmp') return [CMP-10, Math.min(N-1,Math.max(L+45,CMP+60))];
-  if(view==='60') return [Math.max(0,L-60), Math.min(N-1,L+10)];
-  return [0,N-1];
+  if(view==='all') return [0,N-1];
+  const L=lastI()>=0?lastI():CMP, n=Number(view);
+  const end=Math.min(N-1,Math.max(L,CMP-1+n)), start=Math.max(0,end-n+1);
+  return [start, Math.min(N-1,end+Math.ceil(n*0.15))];
 }
 function draw(){
   const W=svg.clientWidth,H=svg.clientHeight; if(!W||!H) return;
@@ -276,12 +284,30 @@ function draw(){
   o+=`<path d="${p}" fill="none" stroke="var(--sim)" stroke-width="2"/>`;
   let q='', pen=false; for(let i=s0;i<=s1;i++){ if(Rr[i]==null){pen=false;continue;} q+=(pen?'L':'M')+X(i).toFixed(1)+','+Y(Rr[i]).toFixed(1); pen=true; }
   o+=`<path d="${q}" fill="none" stroke="var(--mag)" stroke-width="2.6" stroke-linejoin="round"/>`;
+  if(s1-s0<=75){ for(let i=s0;i<=s1;i++){ o+=`<circle cx="${X(i)}" cy="${Y(simv(i))}" r="2.6" fill="var(--sim)"/>`; if(Rr[i]!=null) o+=`<circle cx="${X(i)}" cy="${Y(Rr[i])}" r="3.2" fill="var(--mag)"/>`; } }
   if(L>=s0&&L<=s1) o+=`<circle cx="${X(L)}" cy="${Y(Rr[L])}" r="5" fill="var(--mag)"/>`;
   o+=`<line id="hl" x1="0" x2="0" y1="${pt}" y2="${H-pb}" stroke="var(--ink)" stroke-opacity="0" />`;
   svg.innerHTML=o; G={s0,s1,X,pl,pr,W};
+  drawDev(s0,s1,X,pl,pr);
+}
+const dsvg=$('dsvg');
+function drawDev(s0,s1,X,pl,pr){
+  const W=dsvg.clientWidth,H=dsvg.clientHeight; if(!W||!H) return;
+  const S=A().sim, Rr=R(), L=lastI(), pts=[];
+  for(let i=Math.max(s0,CMP);i<=Math.min(s1,L);i++) if(Rr[i]!=null) pts.push([i,(Rr[i]/S[i]-1)*100]);
+  if(!pts.length){ dsvg.innerHTML=`<text x="${W/2}" y="${H/2}" text-anchor="middle" font-size="14" fill="var(--mute)">Bu aralıkta henüz kıyas günü yok</text>`; return; }
+  let m=Math.max(2,...pts.map(q=>Math.abs(q[1])))*1.2; const pt=14,pb=14, Y=v=>pt+(m-v)/(2*m)*(H-pt-pb);
+  const step=[1,2,5,10,20,25,50,100].find(s=>m/s<=2.5)||200;
+  let o='';
+  for(let v=-Math.floor(m/step)*step;v<=m;v+=step){ const y=Y(v); o+=`<line x1="${pl}" x2="${W-pr}" y1="${y}" y2="${y}" stroke="var(--line)" ${v===0?'':'stroke-dasharray="2 4"'}/><text x="${pl-8}" y="${y+4}" text-anchor="end" font-size="12" fill="var(--mute)">${v>0?'+':''}${v}%</text>`; }
+  o+=`<line x1="${pl}" x2="${W-pr}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--ink)" stroke-opacity=".5"/>`;
+  const bw=Math.max(2,Math.min(26,(W-pl-pr)/(s1-s0+1)*0.7)), lab=(W-pl-pr)/(s1-s0+1)>=34;
+  for(const [i,d] of pts){ const x=X(i), y0=Y(0), y1=Y(d); o+=`<rect x="${(x-bw/2).toFixed(1)}" y="${Math.min(y0,y1).toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(1,Math.abs(y1-y0)).toFixed(1)}" rx="2" fill="var(--${d>=0?'up':'dn'})"/>`;
+    if(lab) o+=`<text x="${x}" y="${d>=0?y1-5:y1+14}" text-anchor="middle" font-size="11" font-weight="600" fill="var(--${d>=0?'up':'dn'})">${pct(d)}</text>`; }
+  dsvg.innerHTML=o;
 }
 function hover(e){
-  if(!G) return; const r=svg.getBoundingClientRect(); const x=e.clientX-r.left;
+  if(!G) return; const r=svg.getBoundingClientRect(); const x=e.clientX-(e.currentTarget===dsvg?dsvg.getBoundingClientRect().left:r.left);
   const i=Math.max(G.s0,Math.min(G.s1,Math.round(G.s0+(x-G.pl)/(G.W-G.pl-G.pr)*(G.s1-G.s0))));
   const hl=svg.querySelector('#hl'); if(hl){hl.setAttribute('x1',G.X(i)); hl.setAttribute('x2',G.X(i)); hl.setAttribute('stroke-opacity','.4');}
   const a=A(), s=a.sim[i], rv=R()[i];
@@ -294,9 +320,11 @@ function hover(e){
   const tw=tip.offsetWidth; let lx=G.X(i)+14; if(lx+tw>r.width) lx=G.X(i)-tw-14; tip.style.left=Math.max(0,lx)+'px'; tip.style.top='18px';
 }
 svg.addEventListener('pointermove',hover); svg.addEventListener('pointerdown',hover);
+dsvg.addEventListener('pointermove',hover); dsvg.addEventListener('pointerdown',hover); dsvg.addEventListener('pointerleave',()=>{tip.style.display='none';});
 svg.addEventListener('pointerleave',()=>{tip.style.display='none'; const hl=svg.querySelector('#hl'); if(hl) hl.setAttribute('stroke-opacity','0');});
-const ro=new ResizeObserver(draw); ro.observe(svg);
-for(const [id,v] of [['r-all','all'],['r-cmp','cmp'],['r-60','60']]) $(id).addEventListener('click',()=>{ view=v; for(const k of ['r-all','r-cmp','r-60']) $(k).setAttribute('aria-pressed',String(k===id)); draw(); });
+const ro=new ResizeObserver(draw); ro.observe(svg); ro.observe(dsvg);
+const RB=[...document.querySelectorAll('[data-r]')];
+for(const b of RB) b.addEventListener('click',()=>{ view=b.dataset.r; for(const k of RB) k.setAttribute('aria-pressed',String(k===b)); tip.style.display='none'; draw(); });
 $('more').addEventListener('click',()=>{showAll=!showAll; tables();});
 function setAsset(k){ asset=k; $('a-btc').setAttribute('aria-pressed',String(k==='btc')); $('a-sol').setAttribute('aria-pressed',String(k==='sol')); try{ if(location.hash!=='#'+k) location.hash=k; }catch(e){} showAll=false; renderAll(); }
 $('a-btc').addEventListener('click',()=>setAsset('btc')); $('a-sol').addEventListener('click',()=>setAsset('sol'));
