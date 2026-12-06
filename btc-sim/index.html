@@ -57,7 +57,7 @@ h1,h2{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.08;text-w
 <header class="band top">
   <div class="wrap">
     <div class="warn" id="offline" hidden>⚠️ Binance'e şu an ulaşılamıyor. İnternet bağlantını kontrol et; sayfa her dakika tekrar deniyor.</div>
-    <div class="meta"><span>Kaynak videosu: Instagram, kai_maric1998 · "What if Bitcoin do this till 2030?"</span><span id="ver">v2.0</span></div>
+    <div class="meta"><span>Kaynak videosu: Instagram, kai_maric1998 · "What if Bitcoin do this till 2030?"</span><span id="ver">v2.0.1</span></div>
     <div class="assets" role="group" aria-label="Varlık"><button id="a-btc" aria-pressed="true">BTC</button><button id="a-sol" aria-pressed="false">SOL</button></div>
     <h1 id="title">Simülasyon ve gerçek BTC, gün gün</h1>
     <p class="sub" id="sub">Videodaki BTC simülasyonu ve ondan türetilen SOL simülasyonu, gerçek fiyatlarla yan yana. Gerçek veri her gün otomatik ekleniyor; kıyas 1 Mayıs 2028'e kadar sürüyor.</p>
@@ -146,7 +146,7 @@ td.fut{color:var(--mute)}
       <li>SOL simülasyonu videoda yok, BTC simülasyonundan türetildi: son 1-2 yılın Binance günlük verisinde BTC %1 oynayınca SOL ortalama %1,1–1,4 oynuyor (beta). Ana çizgi beta 1,3; gölgeli alan 1,1–1,5 aralığı. Çıkış noktası 5 Aralık 2026 kapanışları: BTC 43.079$, SOL 56,63$. Formül: SOL = 56,63 × (BTC simülasyonu ÷ 43.079)<sup>1,3</sup>.</li>
       <li>Bu bir Instagram senaryo videosu, tahmin değil. Yatırım tavsiyesi değildir.</li>
     </ul>
-    <p class="num" style="margin:14px 0 0">v2.0 · Web app</p>
+    <p class="num" style="margin:14px 0 0">v2.0.1 · Web app</p>
   </div>
 </footer>
 
@@ -175,6 +175,7 @@ const ASSETS={
 };
 const REALS={btc:new Array(N).fill(null),sol:new Array(N).fill(null)}, LAST={btc:-1,sol:-1}, FIRST={btc:-1,sol:-1};
 let asset=location.hash==='#sol'?'sol':'btc', view='all', showAll=false, updated='';
+let LIVE=-1, busy=false;
 const A=()=>ASSETS[asset], R=()=>REALS[asset], lastI=()=>LAST[asset];
 const simv=i=>{const r=R()[i]; return (i<CMP&&r!=null)?r:A().sim[i];};
 const usd=n=>{const d=A().dec&&n<1000?2:0; return '$'+n.toLocaleString('tr-TR',{minimumFractionDigits:d,maximumFractionDigits:d});};
@@ -297,7 +298,6 @@ setAsset(asset);
 
 
 const HOSTS=['https://api.binance.com','https://data-api.binance.vision'];
-let LIVE=-1, busy=false;
 async function kl(sym){
   for(const h of HOSTS){
     try{ const r=await fetch(`${h}/api/v3/klines?symbol=${sym}&interval=1d&startTime=${T0}&limit=1000`,{cache:'no-store'}); if(!r.ok) continue; const j=await r.json(); if(Array.isArray(j)&&j.length) return j; }catch(e){}
