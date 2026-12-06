@@ -57,7 +57,7 @@ h1,h2{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.08;text-w
 <header class="band top">
   <div class="wrap">
     <div class="warn" id="offline" hidden>⚠️ Binance'e şu an ulaşılamıyor. İnternet bağlantını kontrol et; sayfa her dakika tekrar deniyor.</div>
-    <div class="meta"><span>Kaynak videosu: Instagram, kai_maric1998 · "What if Bitcoin do this till 2030?"</span><span id="ver">v2.0.5</span></div>
+    <div class="meta"><span>Kaynak videosu: Instagram, kai_maric1998 · "What if Bitcoin do this till 2030?"</span><span id="ver">v2.0.6</span></div>
     <div class="assets" role="group" aria-label="Varlık"><button id="a-btc" aria-pressed="true">BTC</button><button id="a-sol" aria-pressed="false">SOL</button></div>
     <h1 id="title">Simülasyon ve gerçek BTC, gün gün</h1>
     <p class="sub" id="sub">Videodaki BTC simülasyonu ve ondan türetilen SOL simülasyonu, gerçek fiyatlarla yan yana. Gerçek veri her gün otomatik ekleniyor; kıyas 1 Mayıs 2028'e kadar sürüyor.</p>
@@ -146,7 +146,7 @@ td.fut{color:var(--mute)}
       <li>SOL simülasyonu videoda yok, BTC simülasyonundan türetildi: son 1-2 yılın Binance günlük verisinde BTC %1 oynayınca SOL ortalama %1,1–1,4 oynuyor (beta). Ana çizgi beta 1,3; gölgeli alan 1,1–1,5 aralığı. Çıkış noktası 5 Aralık 2026 kapanışları: BTC 43.079$, SOL 56,63$. Formül: SOL = 56,63 × (BTC simülasyonu ÷ 43.079)<sup>1,3</sup>.</li>
       <li>Bu bir Instagram senaryo videosu, tahmin değil. Yatırım tavsiyesi değildir.</li>
     </ul>
-    <p class="num" style="margin:14px 0 0">v2.0.5 · Web app</p>
+    <p class="num" style="margin:14px 0 0">v2.0.6 · Web app</p>
   </div>
 </footer>
 
@@ -270,8 +270,8 @@ function draw(){
   const b0=Math.max(s0,CMP-1);
   if(a.lo&&b0<s1){ const bh=i=>i<CMP?simv(i):a.hi[i], bl=i=>i<CMP?simv(i):a.lo[i]; let up='',dn=''; for(let i=b0;i<=s1;i++){ up+=(i===b0?'M':'L')+X(i).toFixed(1)+','+Y(bh(i)).toFixed(1); } for(let i=s1;i>=b0;i--){ dn+='L'+X(i).toFixed(1)+','+Y(bl(i)).toFixed(1); } o+=`<path d="${up}${dn}Z" fill="var(--sim)" fill-opacity=".16"/>`; }
   for(let i=Math.max(s0,CMP);i<Math.min(s1,L);i++){ if(Rr[i]==null||Rr[i+1]==null) continue; const up=(Rr[i]+Rr[i+1])>=(S[i]+S[i+1]); o+=`<polygon points="${X(i)},${Y(S[i])} ${X(i+1)},${Y(S[i+1])} ${X(i+1)},${Y(Rr[i+1])} ${X(i)},${Y(Rr[i])}" fill="var(--${up?'up':'dn'})" fill-opacity=".22"/>`; }
-  const mk=(i,t)=>{ if(i<s0||i>s1) return; const x=X(i); o+=`<line x1="${x}" x2="${x}" y1="${pt}" y2="${H-pb}" stroke="var(--ink)" stroke-opacity=".45"/><text x="${x+5}" y="${pt+12}" font-size="12" fill="var(--ink)" fill-opacity=".7">${t}</text>`; };
-  mk(CMP,'Kıyas başlıyor'); const ti=ix(TODAY); if(ti!==CMP) mk(ti,'Bugün');
+  const mk=(i,t,dy)=>{ if(i<s0||i>s1) return; const x=X(i); o+=`<line x1="${x}" x2="${x}" y1="${pt}" y2="${H-pb}" stroke="var(--ink)" stroke-opacity=".45"/><text x="${x+5}" y="${pt+12+dy}" font-size="12" fill="var(--ink)" fill-opacity=".7">${t}</text>`; };
+  mk(CMP,'Kıyas başlıyor',0); const ti=ix(TODAY); if(ti!==CMP) mk(ti,'Bugün',Math.abs(X(ti)-X(CMP))<110?18:0);
   let p=''; for(let i=s0;i<=s1;i++) p+=(i===s0?'M':'L')+X(i).toFixed(1)+','+Y(simv(i)).toFixed(1);
   o+=`<path d="${p}" fill="none" stroke="var(--sim)" stroke-width="2"/>`;
   let q='', pen=false; for(let i=s0;i<=s1;i++){ if(Rr[i]==null){pen=false;continue;} q+=(pen?'L':'M')+X(i).toFixed(1)+','+Y(Rr[i]).toFixed(1); pen=true; }
