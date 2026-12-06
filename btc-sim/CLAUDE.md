@@ -10,4 +10,4 @@ Tek dosya: index.html (düz HTML/CSS/JS, dış kütüphane yok). Veri toplanmaz.
 - 6 Aralık 2026 öncesi her şey gerçek fiyat (HIST, ayrıca gömülü yedek). Simülasyon 6 Ara 2026'dan başlar.
 - SOL simülasyonu: SOL = 56,63 × (BTC_sim ÷ 43.079)^1,3; bant beta 1,1–1,5. Çıkış: 5 Ara 2026 kapanışları.
 - Kıyas 1 Mayıs 2028'e kadar.
-- Sürüm değişince index.html'deki iki sürüm yazısını (şu an v2.0.1) birlikte artır.
+- Sürüm değişince index.html'deki iki sürüm yazısını (şu an v2.0.2) birlikte artır.
