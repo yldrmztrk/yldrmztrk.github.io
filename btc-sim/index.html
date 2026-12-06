@@ -57,7 +57,7 @@ h1,h2{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.08;text-w
 <header class="band top">
   <div class="wrap">
     <div class="warn" id="offline" hidden>⚠️ Binance'e şu an ulaşılamıyor. İnternet bağlantını kontrol et; sayfa her dakika tekrar deniyor.</div>
-    <div class="meta"><span>Kaynak videosu: Instagram, kai_maric1998 · "What if Bitcoin do this till 2030?"</span><span id="ver">v2.0.4</span></div>
+    <div class="meta"><span>Kaynak videosu: Instagram, kai_maric1998 · "What if Bitcoin do this till 2030?"</span><span id="ver">v2.0.5</span></div>
     <div class="assets" role="group" aria-label="Varlık"><button id="a-btc" aria-pressed="true">BTC</button><button id="a-sol" aria-pressed="false">SOL</button></div>
     <h1 id="title">Simülasyon ve gerçek BTC, gün gün</h1>
     <p class="sub" id="sub">Videodaki BTC simülasyonu ve ondan türetilen SOL simülasyonu, gerçek fiyatlarla yan yana. Gerçek veri her gün otomatik ekleniyor; kıyas 1 Mayıs 2028'e kadar sürüyor.</p>
@@ -146,9 +146,19 @@ td.fut{color:var(--mute)}
       <li>SOL simülasyonu videoda yok, BTC simülasyonundan türetildi: son 1-2 yılın Binance günlük verisinde BTC %1 oynayınca SOL ortalama %1,1–1,4 oynuyor (beta). Ana çizgi beta 1,3; gölgeli alan 1,1–1,5 aralığı. Çıkış noktası 5 Aralık 2026 kapanışları: BTC 43.079$, SOL 56,63$. Formül: SOL = 56,63 × (BTC simülasyonu ÷ 43.079)<sup>1,3</sup>.</li>
       <li>Bu bir Instagram senaryo videosu, tahmin değil. Yatırım tavsiyesi değildir.</li>
     </ul>
-    <p class="num" style="margin:14px 0 0">v2.0.4 · Web app</p>
+    <p class="num" style="margin:14px 0 0">v2.0.5 · Web app</p>
   </div>
 </footer>
+
+<style>
+.totop{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:20;display:flex;align-items:center;gap:6px;min-height:48px;padding:0 18px;border:0;border-radius:24px;background:var(--band);color:#fff;font:600 16px "Red Hat Text",sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.25);cursor:pointer;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .2s,transform .2s}
+.totop.show{opacity:1;transform:none;pointer-events:auto}
+.totop:focus-visible{outline:3px solid var(--mag);outline-offset:2px}
+</style>
+<button class="totop" id="totop" aria-label="Başa dön">↑ Başa dön</button>
+<script>
+{const b=document.getElementById('totop');const f=()=>b.classList.toggle('show',scrollY>500);addEventListener('scroll',f,{passive:true});f();b.addEventListener('click',()=>scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));}
+</script>
 
 <script>
 {
